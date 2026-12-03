@@ -285,7 +285,7 @@ pipeline:
                   spec:
                     connectorRef: account.aws_account
                     region: us-east-1
-                    account: <+variable.aws_account_id>
+                    account: "591132357753"
                     imageName: devsecops-app
                     tags:
                       - <+pipeline.sequenceId>
@@ -315,7 +315,7 @@ pipeline:
                       echo "    └── OWASP dependency check ✅"
                       echo ""
                       echo "  Stage 3: Push to ECR"
-                      echo "    └── ECR: <+variable.aws_account_id>.dkr.ecr.us-east-1.amazonaws.com/devsecops-app:latest ✅"
+                      echo "    └── ECR: 591132357753.dkr.ecr.us-east-1.amazonaws.com/devsecops-app:latest ✅"
                       echo ""
                       echo "  Security Status: ALL GATES PASSED 🛡️"
                       echo "=============================================="
