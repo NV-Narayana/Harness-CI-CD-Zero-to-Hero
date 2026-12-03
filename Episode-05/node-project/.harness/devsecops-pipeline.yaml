@@ -7,8 +7,7 @@ pipeline:
   properties:
     ci:
       codebase:
-        connectorRef: account.Github_account
-        repoName: Harness-CI-CD-Zero-to-Hero
+        connectorRef: org.gitconnector
         build: <+input>
   stages:
     - stage:
