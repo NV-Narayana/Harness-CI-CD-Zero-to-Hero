@@ -137,15 +137,19 @@ pipeline:
                         shell: Sh
                         image: sonarsource/sonar-scanner-cli:latest
                         envVariables:
-                          SONAR_TOKEN: <+secrets.getValue("sonar_token")>
-                          SONAR_HOST_URL: <+variable.sonar_host_url>
+                          SONAR_TOKEN: <+secrets.getValue("SONARQUBE_TOKEN")>
+                          SONAR_HOST_URL: http://54.90.194.104:9000
                           SONAR_USER_HOME: /tmp/.sonar
                         command: |-
                           echo "=== SonarQube: Code Quality & Security Analysis ==="
                           cd Episode-05/node-project
                           sonar-scanner \
-                            -Dsonar.host.url=$SONAR_HOST_URL \
-                            -Dsonar.token=$SONAR_TOKEN || true
+                            -Dsonar.host.url="$SONAR_HOST_URL" \
+                            -Dsonar.token="$SONAR_TOKEN" \
+                            -Dsonar.projectKey=harness-devsecops-app \
+                            -Dsonar.projectName=harness-devsecops-app \
+                            -Dsonar.sources=. \
+                            -Dsonar.exclusions="node_modules/**,coverage/**"
                           echo ""
                           echo "=== SonarQube Scan Complete! ==="
                           echo "  View results at: $SONAR_HOST_URL/dashboard?id=harness-devsecops-app"
