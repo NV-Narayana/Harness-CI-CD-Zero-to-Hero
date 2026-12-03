@@ -271,8 +271,8 @@ pipeline:
                     shell: Sh
                     image: amazon/aws-cli:latest
                     envVariables:
-                      AWS_ACCESS_KEY_ID: <+secrets.getValue("aws_access_key_id")>
-                      AWS_SECRET_ACCESS_KEY: <+secrets.getValue("aws_secret_access_key")>
+                      AWS_ACCESS_KEY_ID: <+secrets.getValue("account.aws_access_key_id")>
+                      AWS_SECRET_ACCESS_KEY: <+secrets.getValue("account.aws_secret_access_key")>
                       AWS_DEFAULT_REGION: us-east-1
                     command: |-
                       echo "=== Ensuring ECR Repository exists ==="
@@ -381,8 +381,8 @@ pipeline:
                     shell: Sh
                     image: amazon/aws-cli:latest
                     envVariables:
-                      AWS_ACCESS_KEY_ID: <+secrets.getValue("aws_access_key_id")>
-                      AWS_SECRET_ACCESS_KEY: <+secrets.getValue("aws_secret_access_key")>
+                      AWS_ACCESS_KEY_ID: <+secrets.getValue("account.aws_access_key_id")>
+                      AWS_SECRET_ACCESS_KEY: <+secrets.getValue("account.aws_secret_access_key")>
                       AWS_DEFAULT_REGION: us-east-1
                     command: |-
                       echo "=== Deleting ECR Repository ==="
