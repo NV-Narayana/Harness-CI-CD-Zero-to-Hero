@@ -275,8 +275,19 @@ pipeline:
                       AWS_SECRET_ACCESS_KEY: <+secrets.getValue("aws_secret_access_key")>
                       AWS_DEFAULT_REGION: us-east-1
                     command: |-
-                      echo "=== Creating ECR Repository ==="
-                      aws ecr create-repository --repository-name devsecops-app --region us-east-1 2>/dev/null || echo "Repository already exists"
+                      echo "=== Ensuring ECR Repository exists ==="
+                      ACCOUNT=$(aws sts get-caller-identity --query Account --output text)
+                      echo "AWS account of the access keys: $ACCOUNT"
+                      if [ "$ACCOUNT" != "591132357753" ]; then
+                        echo "ERROR: access keys belong to account $ACCOUNT, but the pipeline pushes to 591132357753"
+                        exit 1
+                      fi
+                      if aws ecr describe-repositories --repository-names devsecops-app --region us-east-1 > /dev/null 2>&1; then
+                        echo "Repository devsecops-app already exists in us-east-1"
+                      else
+                        aws ecr create-repository --repository-name devsecops-app --region us-east-1
+                      fi
+                      aws ecr describe-repositories --repository-names devsecops-app --region us-east-1 --query 'repositories[0].repositoryUri' --output text
                       echo "=== ECR Repo Ready! ==="
               - step:
                   type: BuildAndPushECR
